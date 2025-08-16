@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Pro Chat Web - OpenRouter 对话工具</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <!-- Google Fonts 使用国内镜像，提升加载速度 -->
+    <link rel="preconnect" href="https://fonts.googleapis.cnpmjs.org">
+    <link rel="preconnect" href="https://fonts.gstatic.cnpmjs.org" crossorigin>
+    <link href="https://fonts.googleapis.cnpmjs.org/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- 备选字体 CDN，如果主 CDN 失败时的回退方案 -->
+    <!-- <link href="https://fonts.lug.ustc.edu.cn/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"> -->
+    <link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- 头部导航 -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-robot"></i>
+                    <h1>AI Pro Chat</h1>
+                    <span class="subtitle">OpenRouter 对话工具</span>
+                </div>
+                <div class="header-controls">
+                    <button class="btn btn-secondary" id="configBtn">
+                        <i class="fas fa-cog"></i>
+                        配置
+                    </button>
+                    <button class="btn btn-secondary" id="clearBtn">
+                        <i class="fas fa-trash"></i>
+                        清空对话
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- 主要内容区域 -->
+        <main class="main-content">
+            <!-- 聊天消息区域 -->
+            <div class="chat-container">
+                <div class="messages" id="messages">
+                    <!-- 欢迎消息 -->
+                    <div class="message assistant-message">
+                        <div class="message-avatar">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <div class="message-content">
+                            <div class="message-text">
+                                👋 欢迎使用 AI Pro Chat Web！<br>
+                                基于 OpenRouter API，支持 Claude、GPT、Gemini 等多种 AI 模型。<br>
+                                请输入您的问题开始对话。
+                            </div>
+                            <div class="message-time">现在</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 输入区域 -->
+                <div class="input-container">
+                    <div class="input-wrapper">
+                        <textarea 
+                            id="messageInput" 
+                            placeholder="输入您的问题..." 
+                            rows="1"
+                            maxlength="2000"
+                        ></textarea>
+                        <button id="sendBtn" class="send-btn" disabled>
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                    <div class="input-footer">
+                        <span class="char-count">0/2000</span>
+                        <span class="model-info" id="modelInfo">当前模型: 加载中...</span>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- 配置模态框 -->
+        <div class="modal" id="configModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>配置设置</h3>
+                    <button class="modal-close" id="modalClose">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="config-section">
+                        <h4>API 状态</h4>
+                        <div class="status-item">
+                            <span>OpenRouter API 密钥:</span>
+                            <span id="apiKeyStatus" class="status-badge">检查中...</span>
+                        </div>
+                    </div>
+                    
+                    <div class="config-section">
+                        <h4>模型选择</h4>
+                        <select id="modelSelect" class="form-select">
+                            <option value="">加载中...</option>
+                        </select>
+                        <small class="form-help">选择不同的 AI 模型进行对话</small>
+                    </div>
+                    
+                    <div class="config-section">
+                        <h4>对话参数</h4>
+                        <div class="form-row">
+                            <label for="maxTokens">最大输出长度:</label>
+                            <input type="number" id="maxTokens" min="50" max="2000" step="50">
+                        </div>
+                        <div class="form-row">
+                            <label for="temperature">创造性 (0.0-1.0):</label>
+                            <input type="number" id="temperature" min="0" max="1" step="0.1">
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-secondary" id="modalCancel">取消</button>
+                    <button class="btn btn-primary" id="modalSave">保存</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 加载遮罩 -->
+        <div class="loading-overlay" id="loadingOverlay">
+            <div class="loading-spinner">
+                <i class="fas fa-spinner fa-spin"></i>
+                <span>AI 正在思考中...</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
